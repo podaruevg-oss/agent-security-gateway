@@ -1,6 +1,6 @@
 # Files for publication review
 
-This list describes the complete source-only v0.1.0-alpha directory prepared for owner review. Every path is relative to the repository root. No file has been published.
+This list describes the complete source-only v0.1.0-alpha directory prepared for owner review. Every path is relative to the repository root. This is the reviewed file inventory for the initial source-only baseline; public visibility is a separate repository setting.
 
 **Files: 85**
 
