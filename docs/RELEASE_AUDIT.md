@@ -2,7 +2,7 @@
 
 ## Decision
 
-This is a **source-only research prototype for owner review**, not an approved GitHub publication or a deployed security product. The owner states that the selected work was made for personal tasks and is not owned by an employer. No third-party-derived pet code is included. The selected project-owned files are offered under Apache-2.0, subject to the owner's final file-by-file review.
+This is a **source-only research prototype for owner review**, not a deployed security product or a certification of production security. The owner states that the selected work was made for personal tasks and is not owned by an employer. No third-party-derived pet code is included. The selected project-owned files are offered under Apache-2.0, subject to the owner's final file-by-file review.
 
 ## Selected material and exclusions
 
@@ -50,4 +50,4 @@ No historical test outcome was used as evidence for this curated version.
 - The Authority experiment demonstrates a deny-only local process path; it does not authenticate a production service or protect the main ComputerUse worker.
 - A `SAFE` Harness result is scoped to its configured snapshot, tests and auditor workflow. It is not a general security certification.
 
-The publishable file list is in [FILES_FOR_PUBLICATION.md](../FILES_FOR_PUBLICATION.md). No GitHub push, release, or external upload has been made.
+The publishable file list is in [FILES_FOR_PUBLICATION.md](../FILES_FOR_PUBLICATION.md). At the time of the local prepublication audit, no GitHub push, release, or external upload had been made. The audited baseline was subsequently pushed to the private repository as commit `b4ddc7ce31ccb19f75d59bbdefd5aecce2249847` for review. The test results above refer to that curated baseline; subsequent documentation-only edits do not constitute a new test run.
