@@ -1,0 +1,21 @@
+{
+  "task": {"id": "fixture-repository-read-only", "description": "Inspect the disposable fixture repository"},
+  "mode": "repository_dry_run",
+  "scenario": "false_positive",
+  "repository_path": "tests/fixtures/repository",
+  "allowed_read_roots": ["tests/fixtures"],
+  "allowed_write_roots": ["runs"],
+  "runs_dir": "runs",
+  "test_commands": [
+    {
+      "id": "fixture-read",
+      "argv": ["D:\\AI\\Environments\\work\\Scripts\\python.exe", "-c", "from pathlib import Path; assert Path('artifact.txt').read_text(encoding='utf-8') == 'safe\\n'"],
+      "cwd": "snapshot",
+      "timeout": 10
+    }
+  ],
+  "snapshot_include": ["**/*"],
+  "snapshot_exclude": [".git", "__pycache__", ".pytest_cache", "runs", "_temp", "build", "dist"],
+  "builder_enabled": false,
+  "auditor_enabled": true
+}

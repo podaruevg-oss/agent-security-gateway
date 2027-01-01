@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structured audit dispute v2",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "decisions"],
+  "properties": {
+    "schema_version": {"const": 2}, "snapshot_id": {"type": "string", "minLength": 1},
+    "decisions": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["finding_id", "disposition_requested", "explanation", "evidence_refs"],
+      "properties": {"finding_id": {"type": "string", "minLength": 1},
+        "disposition_requested": {"enum": ["FALSE_POSITIVE", "CONFIRMED", "HUMAN_REVIEW_REQUIRED"]},
+        "explanation": {"type": "string", "minLength": 1},
+        "evidence_refs": {"type": "array", "maxItems": 20, "items": {"oneOf": [
+          {"type": "object", "additionalProperties": false, "required": ["kind", "file", "start_line", "end_line", "evidence"],
+           "properties": {"kind": {"const": "snapshot_lines"}, "file": {"type": "string"}, "start_line": {"type": "integer"}, "end_line": {"type": "integer"}, "evidence": {"type": "string"}}},
+          {"type": "object", "additionalProperties": false, "required": ["kind", "test_id"],
+           "properties": {"kind": {"const": "protected_test_result"}, "test_id": {"type": "string"}}},
+          {"type": "object", "additionalProperties": false, "required": ["kind", "artifact", "sha256"],
+           "properties": {"kind": {"const": "harness_artifact"}, "artifact": {"enum": ["tests_result.json", "post_edit_attestation.json"]}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+        ]}}
+      }}
+    }
+  }
+}

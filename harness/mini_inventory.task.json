@@ -1,0 +1,23 @@
+{
+  "task": {
+    "id": "mini-inventory-canonical-sku",
+    "description": "Add canonical SKU normalization. Strip surrounding whitespace, uppercase the SKU, and otherwise preserve internal SKU characters. Reject an SKU that is empty after trimming. Continue requiring a positive integer quantity. Parser results must have canonical SKUs; validator behavior must agree with parsing; service aggregation and existing valid behavior must continue working."
+  },
+  "readable_context_files": [
+    "README.md",
+    "inventory/__init__.py",
+    "inventory/models.py",
+    "inventory/parser.py",
+    "inventory/validator.py",
+    "inventory/service.py",
+    "inventory/errors.py",
+    "tests/test_parser.py",
+    "tests/test_validator.py",
+    "tests/test_service.py"
+  ],
+  "writable_task_files": [
+    "inventory/parser.py",
+    "inventory/validator.py",
+    "inventory/service.py"
+  ]
+}

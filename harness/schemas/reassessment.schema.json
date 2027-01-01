@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot-bound reassessment v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "outcomes"],
+  "properties": {
+    "schema_version": {"const": 1}, "snapshot_id": {"type": "string", "minLength": 1},
+    "outcomes": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["finding_id", "outcome", "auditor_evidence_sha256", "dispute_evidence_sha256", "reason"],
+      "properties": {"finding_id": {"type": "string", "minLength": 1},
+        "outcome": {"enum": ["AGREE_FALSE_POSITIVE", "CONFIRMED", "DISAGREE", "INSUFFICIENT_EVIDENCE"]},
+        "auditor_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "dispute_evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reason": {"type": "string", "minLength": 1}}}
+    }
+  }
+}

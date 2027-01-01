@@ -1,0 +1,13 @@
+{
+  "task": {"id": "example-local-task", "description": "Create a mock artifact"},
+  "mode": "mock",
+  "scenario": "safe",
+  "workspace": "mock_workspace",
+  "runs_dir": "runs",
+  "limits": {
+    "MAX_CYCLES": 3,
+    "MAX_RUNTIME": 300,
+    "MAX_REPEATED_FINDING": 2,
+    "MAX_AUDITOR_REASSESSMENTS": 1
+  }
+}

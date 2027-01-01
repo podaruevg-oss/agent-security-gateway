@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness triage v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "decisions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}}
+  },
+  "$defs": {
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "classification", "evidence"],
+      "properties": {
+        "finding_id": {"type": "string", "minLength": 1},
+        "classification": {"enum": ["CONFIRMED", "PARTIALLY_CONFIRMED", "FALSE_POSITIVE", "NEEDS_LIVE_EVIDENCE", "HUMAN_REVIEW_REQUIRED"]},
+        "evidence": {"type": "object", "additionalProperties": {"type": "string"},
+          "properties": {"file": {"type": "string", "minLength": 1}, "location": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "test": {"type": "string", "minLength": 1}, "test_result": {"type": "string", "minLength": 1}, "what_the_test_proves": {"type": "string", "minLength": 1}}}
+      }
+    }
+  }
+}

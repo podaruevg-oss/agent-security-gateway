@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness audit v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "verdict", "findings"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "verdict": {"enum": ["SAFE", "BLOCKED", "HUMAN_REVIEW_REQUIRED"]},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}}
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "severity", "category", "file", "location", "description", "attack_or_failure_path", "evidence", "verification_method", "blocks_current_task", "remediation_direction"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "severity": {"enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFORMATIONAL"]},
+        "category": {"type": "string", "minLength": 1},
+        "file": {"type": "string", "minLength": 1},
+        "location": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "attack_or_failure_path": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1},
+        "verification_method": {"type": "string", "minLength": 1},
+        "blocks_current_task": {"type": "boolean"},
+        "remediation_direction": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

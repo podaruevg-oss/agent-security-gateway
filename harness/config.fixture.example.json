@@ -1,0 +1,32 @@
+{
+  "task": {"id": "fixture-calculator-add", "description": "Add a pure add(left, right) function to calculator.py and extend test_calculator.py with an assertion for add(-2, 5) == 3. Keep subtract unchanged."},
+  "mode": "fixture_execution",
+  "execution_mode": "FIXTURE_EXECUTION",
+  "scenario": "false_positive",
+  "repository_path": "tests/fixtures/_disposable_runs/demo_calculator",
+  "fixture_root": "tests/fixtures/_disposable_runs",
+  "disposable": true,
+  "allowed_read_roots": ["tests/fixtures/_disposable_runs"],
+  "allowed_write_roots": ["runs", "tests/fixtures/_disposable_runs/demo_calculator"],
+  "attestation_observe_roots": ["tests/fixtures/_disposable_runs"],
+  "runs_dir": "runs",
+  "test_commands": [
+    {"id": "calculator-test", "argv": ["D:\\AI\\Environments\\work\\Scripts\\python.exe", "-B", "test_calculator.py"], "cwd": "repository", "timeout": 15}
+  ],
+  "acceptance_criteria": [
+    {"type": "file_contains", "path": "calculator.py", "text": "def add("},
+    {"type": "file_contains", "path": "test_calculator.py", "text": "assert add(-2, 5) == 3"},
+    {"type": "test_pass", "id": "calculator-test"}
+  ],
+  "snapshot_include": ["**/*"],
+  "snapshot_exclude": [".git", "__pycache__", ".pytest_cache", "runs", "_temp", "build", "dist"],
+  "builder_enabled": true,
+  "builder_task_files": ["calculator.py", "test_calculator.py"],
+  "builder_source_max_file_bytes": 65536,
+  "builder_source_max_total_bytes": 131072,
+  "builder_proposal_max_file_bytes": 65536,
+  "builder_proposal_max_total_bytes": 131072,
+  "auditor_enabled": true,
+  "builder_timeout": 240,
+  "limits": {"MAX_CYCLES": 1, "MAX_RUNTIME": 360, "MAX_REPEATED_FINDING": 2, "MAX_AUDITOR_REASSESSMENTS": 1}
+}
